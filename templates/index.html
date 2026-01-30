@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qwen3-TTS Toy</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 24px; max-width: 880px; }
+    label { display: block; font-weight: 600; margin-top: 16px; }
+    textarea, input, select { width: 100%; padding: 10px; font-size: 14px; margin-top: 6px; }
+    textarea { min-height: 120px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .meta { margin-top: 10px; color: #555; font-size: 13px; }
+    button { margin-top: 18px; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+    .hint { color: #666; font-size: 13px; margin-top: 6px; }
+    pre { background: #f6f6f6; padding: 10px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Qwen3-TTS Toy (VoiceDesign)</h1>
+  <div class="meta">
+    Model: <code>{{ model_id }}</code><br/>
+    Device: <code>{{ device }}</code>, dtype: <code>{{ dtype }}</code>
+  </div>
+
+  <form method="post" action="/generate">
+    <label for="voice_prompt">Voice prompt (instruct)</label>
+    <textarea id="voice_prompt" name="voice_prompt" required placeholder="Example: 30대 남성, 낮고 차분한 톤, 또렷한 발음, 말 빠르기 보통, 감정은 담담하게"></textarea>
+    <div class="hint">This is the natural-language description used by <code>generate_voice_design(..., instruct=...)</code>.</div>
+
+    <label for="text">Text</label>
+    <textarea id="text" name="text" required placeholder="Type what you want the voice to say."></textarea>
+
+    <div class="row">
+      <div>
+        <label for="language">Language</label>
+        <select id="language" name="language">
+          <option value="Korean" selected>Korean</option>
+          <option value="English">English</option>
+          <option value="Japanese">Japanese</option>
+          <option value="Chinese">Chinese</option>
+          <option value="German">German</option>
+          <option value="French">French</option>
+          <option value="Russian">Russian</option>
+          <option value="Portuguese">Portuguese</option>
+          <option value="Spanish">Spanish</option>
+          <option value="Italian">Italian</option>
+        </select>
+      </div>
+      <div>
+        <label>Tip</label>
+        <div class="hint">First run on CPU for MVP. Later you can move to GPU server.
+        </div>
+      </div>
+    </div>
+
+    <button type="submit">Generate WAV</button>
+  </form>
+
+  <h3>Common prompts</h3>
+  <pre>30대 남성, 낮고 차분한 톤, 과장 없는 아나운서 느낌, 발음 또렷, 속도 보통
+20대 여성, 밝고 에너지 넘치는 광고 나레이션, 속도 빠르게, 끝음 올려 말하기
+중년 남성, 저음, 영화 예고편 내레이션, 긴장감 있게, 숨소리 최소</pre>
+</body>
+</html>
